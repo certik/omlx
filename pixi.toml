@@ -1,0 +1,23 @@
+[workspace]
+name = "omlx"
+channels = ["conda-forge"]
+platforms = [{ platform = "osx-arm64", macos = "15.0" }]
+
+[dependencies]
+python = "3.11.*"
+pip = "*"  # `make kernels` installs the kernel build tools with pip
+
+[pypi-dependencies]
+omlx = { path = ".", editable = true, extras = ["grammar"] }
+
+[tasks.kernels]
+cmd = "bash scripts/metal-toolchain/build.sh"
+description = "Build the native Metal kernels into omlx/custom_kernels without Xcode (scripts/metal-toolchain); rerun after pulling"
+
+[tasks.serve]
+cmd = 'omlx serve --paged-ssd-cache-dir "$HOME/.omlx/cache" --hot-cache-max-size 8GB'
+description = "Run the oMLX server on http://127.0.0.1:8000 with the SSD prefix cache in ~/.omlx/cache and an 8 GB hot cache"
+
+[tasks.ui]
+cmd = "python -c \"import urllib.request,webbrowser; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=3); webbrowser.open('http://127.0.0.1:8000/admin/chat')\""
+description = "Open the admin chat at http://127.0.0.1:8000 in the browser (chat history is stored per address, so always use this one); needs `pixi run serve`"

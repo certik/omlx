@@ -21,3 +21,12 @@ description = "Run the oMLX server on http://127.0.0.1:8000 with the SSD prefix 
 [tasks.ui]
 cmd = "python -c \"import urllib.request,webbrowser; urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=3); webbrowser.open('http://127.0.0.1:8000/admin/chat')\""
 description = "Open the admin chat at http://127.0.0.1:8000 in the browser (chat history is stored per address, so always use this one); needs `pixi run serve`"
+
+[tasks.menubar]
+cmd = "bash apps/omlx-menubar/build.sh"
+description = "Build the menu bar app (apps/omlx-menubar/build/oMLX Menu.app) without Xcode: start/stop `pixi run serve`, status, quit"
+
+[tasks.menubar-open]
+cmd = "open 'apps/omlx-menubar/build/oMLX Menu.app'"
+depends-on = ["menubar"]
+description = "Build and launch the menu bar app"
